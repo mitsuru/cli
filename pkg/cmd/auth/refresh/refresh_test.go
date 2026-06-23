@@ -456,6 +456,22 @@ func Test_refreshRun(t *testing.T) {
 			},
 		},
 		{
+			name: "remove gist scope",
+			cfgHosts: []string{
+				"github.com",
+			},
+			oldScopes: "repo, read:org, gist, delete_repo",
+			opts: &RefreshOptions{
+				Hostname:     "github.com",
+				RemoveScopes: []string{"gist"},
+			},
+			wantAuthArgs: authArgs{
+				hostname:      "github.com",
+				scopes:        []string{"repo", "read:org", "delete_repo"},
+				secureStorage: true,
+			},
+		},
+		{
 			name: "errors when active user does not match user returned by auth flow",
 			cfgHosts: []string{
 				"github.com",

@@ -31,7 +31,7 @@ func AuthFlow(httpClient *http.Client, oauthHost string, IO *iostreams.IOStreams
 	w := IO.ErrOut
 	cs := IO.ColorScheme()
 
-	minimumScopes := []string{"repo", "read:org", "gist"}
+	minimumScopes := []string{"repo", "read:org"}
 	scopes := append(minimumScopes, additionalScopes...)
 
 	host, err := oauth.NewGitHubHost(ghinstance.HostPrefix(oauthHost))
